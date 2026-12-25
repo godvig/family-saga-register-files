@@ -8,6 +8,8 @@ published. They hold real people and are never in git.
 Files instead of a server, because then no server is asked for a name. The browser works out which file a person would be
 in, fetches it with everybody else who is in it, and searches in it itself.
 
+Built by [Adam Englund](https://adamenglund.eu/) with AI assistance. The architecture and decisions are the author's.
+
 ## What is published
 
 | | Records | Until | Counties |
