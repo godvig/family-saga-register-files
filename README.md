@@ -78,8 +78,8 @@ not used here, but once a month a workflow in [the app's repository](https://git
 the files with what Riksarkivet has, and opens an issue when something differs.
 
 **When Riksarkivet has published something new:** run `npm run fetch -- --new` and `npm run build -- --new`. They print what
-has changed and write it to `source.json`. Look at it, write the new numbers from the issue under `api`, and open a pull
-request with the new `source.json`. After it is merged, run the workflow *Publish*.
+has changed and write it to `source.json`. Look at it, write the new numbers from the issue under `api`, bring the table
+above up to date, and open a pull request. After it is merged, run the workflow *Publish*.
 
 **Publishing** is started by hand, under Actions → Publish. It fetches, builds, publishes, and checks the site from the
 outside, in about six minutes. GitHub stops a deployment that takes more than ten minutes. This one is done in half a minute

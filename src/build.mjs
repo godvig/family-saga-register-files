@@ -37,7 +37,7 @@ function store(root) {
   return { files, put, kB: (/** @type {string} */ path) => Math.ceil((files.get(path)?.bytes || 0) / 1000) };
 }
 
-/** Gives values numbers in the order they come, written in base 36: what stands for a parish or a volume in a row. */
+/** Gives values numbers in the order they come. A row has the number of its volume, in base 36, instead of the whole reference. */
 function numbers() {
   /** @type {Map<string, number>} */ const at = new Map();
   return { all: () => [...at.keys()], of: (/** @type {string} */ v) => { let n = at.get(v); if (n === undefined) at.set(v, n = at.size); return n; } };
@@ -98,7 +98,7 @@ export async function build({ data, out, known = {}, accept = false, today = new
 
     await put([['register.json.gz', JSON.stringify({ format: FORMAT, columns: COLUMNS, counties: counties.all(),
       parishes: [...parishes.values()].map((p) => [p.name, p.code, p.county, ...REGISTERS.map((r) => coveredYears(p.years[r]))]), volumes, sizes })]]);
-    const all = createHash('sha256'), folder = ([...files].sort(([a], [b]) => (a < b ? -1 : 1)).forEach(([path, f]) => all.update(`${path} ${f.hash}\n`)), all.digest('hex').slice(0, 12));
+    const contents = [...files].map(([path, f]) => `${path} ${f.hash}\n`).sort().join(''), folder = createHash('sha256').update(contents).digest('hex').slice(0, 12);
     const total = { files: files.size, bytes: [...files.values()].reduce((n, f) => n + f.bytes, 0) };
     renameSync(root, join(building, String(FORMAT), folder));
     writeFileSync(join(building, String(FORMAT), 'current.json'), `${JSON.stringify({ format: FORMAT, folder, built: today, ...total, records: Object.fromEntries(REGISTERS.map((r) => [r, facts[r].records])) }, null, 1)}\n`);
