@@ -1,0 +1,103 @@
+{
+  "registers": {
+    "births": {
+      "url": "https://filer.riksarkivet.se/registerdata/DDS/Fodda/Fodelse_csv.zip",
+      "bytes": 99624338,
+      "etag": "\"5f4e984e3bc2da1:0\"",
+      "sha256": "6f502a97a5549d2277ab4eb7ae9a5712d3c93a2b787b5c9f186600b6abfebf61",
+      "facts": {
+        "records": 1364485,
+        "tooLate": 0,
+        "empty": {
+          "date": 0,
+          "kind": 73.7,
+          "parish": 0,
+          "child": 2.2,
+          "sex": 3.2,
+          "fatherGiven": 7.5,
+          "fatherSurname": 9.8,
+          "motherGiven": 6.4,
+          "motherSurname": 9,
+          "childMod": 67.3,
+          "fatherGivenMod": 79.4,
+          "fatherSurnameMod": 66.5,
+          "motherGivenMod": 67.9,
+          "motherSurnameMod": 70,
+          "id": 0,
+          "place": 7.7,
+          "fatherJob": 31.8,
+          "motherAge": 35.9,
+          "stillborn": 98.1,
+          "volume": 0,
+          "page": 21,
+          "image": 49.3
+        }
+      }
+    },
+    "marriages": {
+      "url": "https://filer.riksarkivet.se/registerdata/DDS/Vigslar/Vigsel_csv.zip",
+      "bytes": 20555455,
+      "etag": "\"a8f7fdac3bc2da1:0\"",
+      "sha256": "42b526f1905fd3fef24bb0459f0da5f85e7ca74bf2513d7f1d6b3c027c2ca484",
+      "facts": {
+        "records": 313224,
+        "tooLate": 0,
+        "empty": {
+          "date": 0,
+          "kind": 73.9,
+          "parish": 0,
+          "groomGiven": 0.1,
+          "groomSurname": 3.1,
+          "brideGiven": 0.8,
+          "brideSurname": 1.6,
+          "groomAge": 57.5,
+          "brideAge": 57.4,
+          "groomGivenMod": 80.9,
+          "groomSurnameMod": 68.2,
+          "brideGivenMod": 69.7,
+          "brideSurnameMod": 71.4,
+          "id": 0,
+          "groomPlace": 17.6,
+          "bridePlace": 17,
+          "groomJob": 8.7,
+          "volume": 0,
+          "page": 39.3,
+          "image": 61.1
+        }
+      }
+    },
+    "deaths": {
+      "url": "https://filer.riksarkivet.se/registerdata/DDS/Doda/Doda_csv.zip",
+      "bytes": 46487203,
+      "etag": "\"cc5c2d763ac2da1:0\"",
+      "sha256": "5066a3705032ecda4df0df207fc54baf9f618ef2bbc297de235af1eb55e11c6f",
+      "facts": {
+        "records": 882902,
+        "tooLate": 3,
+        "empty": {
+          "date": 0.3,
+          "kind": 67.4,
+          "parish": 0,
+          "given": 6.2,
+          "surname": 42.8,
+          "sex": 8.7,
+          "age": 9.9,
+          "relativeGiven": 50.4,
+          "relativeSurname": 50.3,
+          "relation": 54.8,
+          "givenMod": 73,
+          "surnameMod": 80.1,
+          "relativeGivenMod": 88.6,
+          "relativeSurnameMod": 82.2,
+          "id": 0,
+          "civil": 37.6,
+          "place": 14.2,
+          "job": 57.7,
+          "volume": 0,
+          "page": 20.1,
+          "image": 51.2
+        }
+      }
+    }
+  }
+}

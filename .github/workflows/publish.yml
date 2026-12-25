@@ -1,0 +1,60 @@
+# Makes the files and publishes them with GitHub Pages. Started by hand, as Riksarkivet's files seldom change.
+name: Publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      folder: ${{ steps.folder.outputs.folder }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm test
+      - run: npm run fetch
+      - run: npm run build
+      - id: folder
+        run: echo "folder=$(jq -r .folder site/1/current.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  # GitHub stops a deployment that takes longer than ten minutes.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      address: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  check:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm run check -- "$ADDRESS" "$FOLDER"
+        env:
+          ADDRESS: ${{ needs.deploy.outputs.address }}
+          FOLDER: ${{ needs.build.outputs.folder }}

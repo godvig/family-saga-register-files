@@ -1,0 +1,6 @@
+# Riksarkivet's files and the site made from them hold real people: never in git.
+/data/
+/site/
+/site.building/
+node_modules/
+*.log

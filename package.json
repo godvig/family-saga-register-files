@@ -1,0 +1,16 @@
+{
+  "name": "family-saga-register-files",
+  "private": true,
+  "description": "Splits Riksarkivet's registers of births, marriages and deaths into small files that Släktsagan searches in the browser.",
+  "license": "AGPL-3.0-only",
+  "author": "Adam Englund (https://github.com/godvig)",
+  "repository": { "type": "git", "url": "https://github.com/godvig/family-saga-register-files.git" },
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test",
+    "fetch": "node src/fetch.mjs",
+    "build": "node src/build.mjs",
+    "check": "node src/check-site.mjs"
+  }
+}
