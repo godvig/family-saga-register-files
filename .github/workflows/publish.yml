@@ -46,6 +46,8 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
+  # Waits until the new version is seen from the outside. The step before can say that it is done too early: when a commit is
+  # deployed again, GitHub answers for its earlier deployment.
   check:
     needs: [build, deploy]
     runs-on: ubuntu-latest

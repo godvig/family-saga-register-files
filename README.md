@@ -73,10 +73,14 @@ npm run check -- https://register.xn--slktsagan-w2a.se/      reads a published s
 
 `source.json` holds what is known of the registers: size, ETag and checksum of each file, the number of records, and how
 many per cent of them lack a value, column by column. `fetch` stops if Riksarkivet has another file, and `build` stops if
-there are fewer records or if a column has become emptier.
+there are fewer records or if a column has become emptier. `api` is the number of records in Riksarkivet's search API. It is
+not used here, but once a month a workflow in [the app's repository](https://github.com/godvig/family-saga) compares it and
+the files with what Riksarkivet has, and opens an issue when something differs.
 
 **When Riksarkivet has published something new:** run `npm run fetch -- --new` and `npm run build -- --new`. They print what
-has changed and write it to `source.json`. Look at it, and open a pull request with the new `source.json`. After it is
-merged, run the workflow *Publish*.
+has changed and write it to `source.json`. Look at it, write the new numbers from the issue under `api`, and open a pull
+request with the new `source.json`. After it is merged, run the workflow *Publish*.
 
-**Publishing** is started by hand, under Actions → Publish. It fetches, builds, publishes, and checks the site from the outside.
+**Publishing** is started by hand, under Actions → Publish. It fetches, builds, publishes, and checks the site from the
+outside, in about six minutes. GitHub stops a deployment that takes more than ten minutes. This one is done in half a minute
+(five times with 11,111 files that were all new, on 25 December 2026).
